@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Distro Trends Signal Watch — pull (runs on GitHub Actions).
-Spec: detroit-automation-academy estate files/distro-trends-signal-watch-spec.md
-Method: 5y baseline, US geo. Signal: 90d mean >= 2x 5y mean, or any single
-week >= 3x 5y weekly mean. Demand evidence only — queues a review, never a listing.
+"""Distro Trends Signal Watch - pull.
+Client: trendspy (pytrends fails against Google with HTTP 411; verified
+2026-11-30). Method: 5y baseline, US geo. Signal: 90d mean >= 2x 5y mean,
+or any single week >= 3x 5y weekly mean. Demand evidence only.
 """
-import json, time, datetime, sys
-from pytrends.request import TrendReq
+import json, time, datetime, sys, os
+from trendspy import Trends
 
 TERMS = [
     "spotify high sierra", "spotify mac 10.13",
@@ -20,27 +20,22 @@ def batches(xs, n=5):
         yield xs[i:i+n]
 
 def main():
-    pt = TrendReq(hl="en-US", tz=300, timeout=(10, 30))
-    results = {}
-    errors = {}
+    tr = Trends(hl="en-US", tz=300)
+    results, errors = {}, {}
     for batch in batches(TERMS):
         try:
-            pt.build_payload(batch, timeframe="today 5-y", geo="US")
-            df = pt.interest_over_time()
+            df = tr.interest_over_time(batch, timeframe="today 5-y", geo="US")
             for t in batch:
                 if df is None or df.empty or t not in df:
                     results[t] = None
                     continue
                 s = df[t].astype(float)
-                mean5 = float(s.mean())
-                mean90 = float(s.tail(13).mean())
+                mean5 = float(s.mean()); mean90 = float(s.tail(13).mean())
                 results[t] = {
-                    "mean_5y": round(mean5, 2),
-                    "mean_90d": round(mean90, 2),
+                    "mean_5y": round(mean5, 2), "mean_90d": round(mean90, 2),
                     "ratio_90d": round(mean90 / mean5, 2) if mean5 > 0 else None,
-                    "max_week": int(s.max()),
-                    "latest": int(s.iloc[-1]),
-                    "signal": bool((mean5 > 0 and mean90 >= 2 * mean5) or (mean5 > 0 and s.max() >= 3 * mean5)),
+                    "max_week": int(s.max()), "latest": int(s.iloc[-1]),
+                    "signal": bool(mean5 >= 5 and (mean90 >= 2 * mean5 or s.max() >= 3 * mean5)),
                 }
         except Exception as e:
             for t in batch:
@@ -48,11 +43,11 @@ def main():
         time.sleep(5)
     out = {
         "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "geo": "US", "timeframe": "today 5-y",
-        "terms": results, "errors": errors,
+        "geo": "US", "timeframe": "today 5-y", "terms": results, "errors": errors,
         "signals": [t for t, r in results.items() if r and r.get("signal")],
     }
-    with open("trends/results.json", "w") as f:
+    outpath = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results.json")
+    with open(outpath, "w") as f:
         json.dump(out, f, indent=1)
     print(json.dumps(out, indent=1))
     return 0 if results else 1
