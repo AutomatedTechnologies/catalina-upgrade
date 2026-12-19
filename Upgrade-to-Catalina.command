@@ -1,7 +1,9 @@
 #!/bin/bash
 # Upgrade-to-Catalina.command — Distro one-click upgrade, MacBookAir5,2 only
 # Target: macOS Catalina 10.15.7 (official Apple ceiling for MacBookAir5,2)
-# test-5 (2026-12-19, Justin's rulings 13:58 + 14:01 EST): installs
+# test-6 (2026-12-19 remedy; test-5 fetch defect — legacy block
+# gated on host Sequoia 15.6+, PIN.md re-pinned; rulings 13:58 +
+# 14:01 EST): installs
 # Catalina to a NEW APFS volume "Catalina-External" on the external
 # disk holding the volume "external1TB". Rig readout 14:01 EST:
 # external1TB is Journaled HFS+ (disk2s2, 949.9 GB, 824.9 GB free,
@@ -205,7 +207,7 @@ if [ ! -d "$INSTALLER_APP" ]; then
   [ -f ./installinstallmacos.py ] || fail "installinstallmacos.py not bundled. Distro build must ship the pinned, hash-verified copy beside this launcher."
   # Pinned copy verification (PIN.md): munki/macadmin-scripts @ ae5d4a8a
   # + Academy patch 2026-11-24 (--version exact-match selection), Apache-2.0, (c) Greg Neagle
-  PIN_SHA="8df321573028266e19bb9d872097c0acf5ea63f0154fc058cd60208cb0a50f38"
+  PIN_SHA="c6d4e16158e465826088456e94feac2d1421f6db3bde96c7124649540e56ef41"
   ACTUAL_SHA=$(shasum -a 256 ./installinstallmacos.py | awk '{print $1}')
   [ "$ACTUAL_SHA" = "$PIN_SHA" ] || fail "installinstallmacos.py SHA-256 mismatch (got $ACTUAL_SHA, pinned $PIN_SHA). Refusing to run an unpinned fetcher."
   echo "Gate fetcher-pin: PASS (SHA-256 matches PIN.md)"

@@ -39,7 +39,20 @@ empty disk image'''
 #     exact matches the latest PostDate wins; no match -> exit 2
 #     (fail closed; never substitute another version).
 # With --version given, the interactive menu is not presented.
-# Nothing else in upstream behaviour is changed.
+#
+# ACADEMY PATCH 2 -- 2026-12-19 (test-6; see PIN.md)
+# Upstream's legacy-installer block (High Sierra/Mojave/Catalina)
+# exited unconditionally, although its own error text scopes the
+# breakage to macOS Sequoia 15.6 and later. On the High Sierra
+# 10.13.6 rig (test-5 field run 2026-12-19 14:21 EST) that made
+# every Catalina fetch fail after correct exact-version selection
+# (001-68446, 10.15.7, 19H15). This patch gates the block on the
+# host actually being Sequoia 15.6+:
+#   if is_legacy(...) and macOsVersion() >= (15, 6):
+# macOsVersion() reads sw_vers -productVersion with
+# SYSTEM_VERSION_COMPAT=0, so High Sierra returns (10, 13) and
+# the pre-15.6 .dist install method in install_product() runs,
+# exactly as upstream intends on that host. Nothing else changes.
 # ---------------------------------------------------------------------
 
 # Python 3 compatibility shims
@@ -728,7 +741,11 @@ def main():
             print('Exiting.')
             sys.exit(0)
 
-    if is_legacy(product_info[product_id].get('title','')):
+    # Academy patch 2 (2026-12-19, test-6): upstream exited here
+    # unconditionally; the breakage it names is Sequoia 15.6+ only.
+    # Gate on host version so pre-15.6 hosts (the 10.13.6 rig) use
+    # the supported .dist install method in install_product().
+    if is_legacy(product_info[product_id].get('title','')) and macOsVersion() >= (15, 6):
         # Catalina and earlier do not have InstallAssistant.pkg, and
         # InstallAssistantAuto.pkg (which they do have) do not work for
         # installing the Install macOS.app
