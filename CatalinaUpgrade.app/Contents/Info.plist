@@ -6,6 +6,8 @@
 	<string>macOS Catalina Upgrade</string>
 	<key>CFBundleExecutable</key>
 	<string>CatalinaUpgrade</string>
+	<key>CFBundleGetInfoString</key>
+	<string>macOS Catalina Upgrade test-7, © Detroit Automation Academy</string>
 	<key>CFBundleIdentifier</key>
 	<string>com.detroitautomationacademy.catalina-upgrade</string>
 	<key>CFBundleName</key>
@@ -13,17 +15,21 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>test-6</string>
+	<string>test-7</string>
 	<key>CFBundleVersion</key>
-	<string>6</string>
+	<string>test-7</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>10.13.0</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>© Detroit Automation Academy</string>
 	<key>com.detroitautomationacademy.audit</key>
 	<dict>
 		<key>Authority</key>
 		<string>Detroit Automation Academy</string>
 		<key>Date</key>
-		<string>2026-12-19</string>
+		<string>2026-12-20</string>
 		<key>Disassembled</key>
 		<true/>
 		<key>Recompiled</key>

@@ -6,7 +6,7 @@ Re-pinned: 2026-12-19 (test-6 remedy) — Academy patch 2 added (legacy-installe
 - Source: `munki/macadmin-scripts` (GitHub)
 - Commit: `ae5d4a8ae782fb82541c686aa860ad0fa2d42c84` (2026-09-16, "Add new seed catalog URL to installinstallmacos.py (#136)")
 - File: `installinstallmacos.py`, 33,419 bytes (patched; unpatched upstream is 29,631 bytes)
-- SHA-256: `c6d4e16158e465826088456e94feac2d1421f6db3bde96c7124649540e56ef41` (computed 2026-12-19 over the patched file shipped in test-6)
+- SHA-256: `c6d4e16158e465826088456e94feac2d1421f6db3bde96c7124649540e56ef41` (computed 2026-12-19 over the patched file shipped in test-6; shipped byte-identical in test-7, 2026-12-20)
 - License: Apache License 2.0 — Copyright 2017-2022 Greg Neagle (per file header, read from the pinned copy). The Academy patch is Academy-original tooling under the Academy License (revocable); the file as a whole remains under its upstream license terms.
 - Academy patch (2026-11-24, marked in-file): adds the `--version` argument and `select_product_for_version()` — exact-version match only; among exact matches the latest PostDate wins; no match exits 2 (fail closed, no substitution). Upstream at the pinned commit has no `--version` option (interactive menu only), so the launcher's `--version 10.15.7` call was rejected by argparse and the fetch stage of test-1/test-2 could never run. With `--version` given, the interactive menu is not presented. That patch changed no other upstream behaviour.
 - Enforcement: `Upgrade-to-Catalina.command` recomputes the SHA-256 at runtime and refuses to run a mismatched fetcher.

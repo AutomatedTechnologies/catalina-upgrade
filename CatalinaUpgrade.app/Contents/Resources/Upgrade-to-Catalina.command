@@ -1,6 +1,10 @@
 #!/bin/bash
 # Upgrade-to-Catalina.command — Distro one-click upgrade, MacBookAir5,2 only
 # Target: macOS Catalina 10.15.7 (official Apple ceiling for MacBookAir5,2)
+# test-7 (2026-12-20 identity re-deploy: both version strings
+# test-7, native Mach-O launcher; mechanism, gates, surgery
+# guards and fetcher pin unchanged from test-6, which
+# installed Catalina on the MacBookAir5,2 rig).
 # test-6 (2026-12-19 remedy; test-5 fetch defect — legacy block
 # gated on host Sequoia 15.6+, PIN.md re-pinned; rulings 13:58 +
 # 14:01 EST): installs
